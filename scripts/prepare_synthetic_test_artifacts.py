@@ -39,14 +39,17 @@ def main() -> None:
         "run_work_package_02", "--wp01-dir", WP01, "--output-dir", WP02,
         "--data-mode", "synthetic", "--resume",
     )
+    run("verify_work_package_02", "--output-dir", WP02)
     run(
         "run_work_package_03", "--wp01-dir", WP01, "--wp02-dir", WP02, "--output-dir", WP03,
         "--data-mode", "synthetic", "--resume",
     )
+    run("verify_work_package_03", "--output-dir", WP03)
     run(
         "run_work_package_04a", "--wp01-dir", WP01, "--wp02-dir", WP02, "--wp03-dir", WP03,
         "--output-dir", WP04A, "--data-mode", "synthetic", "--resume",
     )
+    run("verify_work_package_04a", "--output-dir", WP04A)
 
 
 if __name__ == "__main__":
