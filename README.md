@@ -30,7 +30,7 @@ uv venv --python 3.11 --seed .venv
 .\.venv\Scripts\python.exe -m pip check
 ```
 
-With an existing clone on macOS or Linux, use:
+On macOS or Linux, run these commands from the root of your clone.
 
 ```sh
 python3.11 -m venv .venv
@@ -53,7 +53,7 @@ To run the full test suite from a fresh checkout, first prepare the integration 
 
 On macOS or Linux, use `.venv/bin/python` for these commands.
 
-To regenerate the Phase 02 fixtures or run its synthetic pipeline separately:
+Use these commands to regenerate the Phase 02 fixtures and run its synthetic pipeline separately.
 
 ```powershell
 # Generate deterministic synthetic Zigong-like and edge-case test fixtures
