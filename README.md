@@ -28,6 +28,7 @@ cd heart-decises
 uv venv --python 3.11 --seed .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe scripts\prepare_synthetic_test_artifacts.py
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
@@ -37,10 +38,11 @@ With an existing clone on macOS or Linux, use:
 python3.11 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python -m pip check
+.venv/bin/python scripts/prepare_synthetic_test_artifacts.py
 .venv/bin/python -m pytest -q
 ```
 
-The pinned environment is verified on Windows x86-64. The checkout includes synthetic fixtures. Restricted PhysioNet data, protected run artifacts, and manuscript results subject to release review are stored separately. Restricted Work Packages 02–04B use protected output roots under `F:/Protected_Research_Results` in the current source or configuration.
+The pinned environment is verified on Windows x86-64. The preparation script runs Work Packages 01–04A on the bundled synthetic fixtures and writes the integration test inputs under `results/`. Allow time for the synthetic model runs. Restricted PhysioNet data, protected run artifacts, and manuscript results subject to release review are stored separately. Restricted Work Packages 02–04B use protected output roots under `F:/Protected_Research_Results` in the current source or configuration.
 
 ---
 
