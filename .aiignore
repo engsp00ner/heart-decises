@@ -1,0 +1,46 @@
+# Restricted clinical datasets (PhysioNet DUA governed)
+data/
+raw/
+*hospitalized-patients*
+*.zip
+
+# Restricted local Phase 02 reports and outputs
+reports/phase_02/local/*.json
+reports/phase_02/local/*.md
+reports/phase_02/local/*.csv
+results/phase_02/tables/*.csv
+results/phase_02/figures/*.png
+results/phase_02/figures/*.svg
+results/phase_02/figures/*.pdf
+
+# Restricted local Phase 03 cohorts, feature sets, reports, tables, and figures
+phase_03/
+reports/phase_03/local/
+results/phase_03/local/
+results/phase_03/cohorts/
+results/phase_03/feature_sets/
+results/phase_03/reports/
+results/phase_03/tables/
+results/phase_03/figures/
+
+# Restricted local WP01, Phase 04, and Phase 05 outputs
+work_package_01/
+reports/phase_04/local/
+reports/phase_05/local/
+results/phase_04/local/
+results/phase_05/local/
+results/work_package_01/local/
+results/work_package_02/local/
+results/work_package_03/local/
+results/work_package_04a/local/
+work_package_02/
+work_package_03/
+work_package_04a/
+work_package_04b/
+
+# Virtual environments, logs, and credentials
+.venv/
+*.log
+.env
+*.pem
+*.key

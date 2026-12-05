@@ -1,0 +1,80 @@
+# Phase 02 Synthetic Validation Configuration (Software Verification Only)
+# Outputs written exclusively to reports/phase_02/synthetic and results/phase_02/synthetic.
+
+project_title: "Heart Failure Readmission Prediction"
+phase: "Step 02 — Dataset Inspection and Validation (Synthetic Software Verification)"
+
+data_dir: "tests/fixtures/synthetic_zigong"
+reports_dir: "reports/phase_02/synthetic"
+results_dir: "results/phase_02/synthetic"
+recursive_discovery: true
+
+supported_extensions:
+  - ".csv"
+  - ".tsv"
+  - ".txt"
+  - ".xlsx"
+  - ".xls"
+  - ".md"
+  - ".json"
+  - ".pdf"
+  - ".zip"
+
+governance:
+  data_mode: "synthetic"
+  quiet_console: false
+  allow_raw_value_logging: false
+  require_input_immutability_check: true
+  warn_if_inside_workspace: false
+
+expected_documentation:
+  published_source: "Zhang et al., Scientific Data 2021 (10.1038/s41597-021-00835-9) & PhysioNet heart-failure-zigong v1.3"
+  expected_patient_count: 2008
+  expected_variable_range: [166, 168]
+  primary_candidate_endpoint: "28-day hospital readmission"
+
+missingness:
+  provisional_tokens:
+    - "na"
+    - "n/a"
+    - "null"
+    - "none"
+    - "unknown"
+    - "unk"
+    - "?"
+    - "-"
+    - "--"
+    - "."
+    - "missing"
+    - "nan"
+  co_missing_jaccard_threshold: 0.80
+
+quality:
+  near_constant_threshold: 0.99
+  high_cardinality_unique_count: 50
+  high_cardinality_unique_ratio: 0.50
+  iqr_extreme_multiplier: 3.0
+  unit_magnitude_ratio_threshold: 1000.0
+  min_date_year: 1900
+  max_date_year: 2100
+
+outcomes:
+  positive_tokens: ["1", "1.0", "yes", "true", "y", "readmitted", "dead", "death"]
+  negative_tokens: ["0", "0.0", "no", "false", "n", "alive", "survived"]
+  in_hospital_death_tokens: ["dead", "death", "died", "deceased", "1", "1.0"]
+  confidence_level: 0.95
+
+identity:
+  prioritize_dictionary_semantics: true
+  dictionary_patient_id_overrides: ["inpatient.number", "inpatient_number", "patient_id", "subject_id"]
+  patient_id_definition_patterns:
+    - "patient unique id"
+    - "unique patient id"
+    - "unique id of patient"
+    - "patient identifier"
+    - "unique patient identifier"
+
+figures:
+  dpi: 300
+  formats: ["png", "svg"]
+  generate_figures: true

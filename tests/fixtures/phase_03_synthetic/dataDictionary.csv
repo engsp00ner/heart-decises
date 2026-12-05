@@ -1,0 +1,62 @@
+Variable,Definition,Unit,Timing,Encoding
+inpatient.number,The patient unique ID,,,Unique string identifier
+source.population.flag,Administrative source cohort compatibility flag,,Administrative,eligible_hf / incompatible
+age,Patient age,years,,Numeric
+ageCat,Age category,years,,Categorical
+gender,Biological sex,,,Male / Female
+height,Patient height,m,,Numeric
+weight,Patient weight,kg,,Numeric
+BMI,Body mass index (kg/m2),kg/m2,,Numeric
+systolic.blood.pressure,Systolic blood pressure (mmHg),mmHg,,Numeric
+diastolic.blood.pressure,Diastolic blood pressure (mmHg),mmHg,,Numeric
+mean.arterial.pressure,Mean arterial pressure (mmHg),mmHg,,Numeric
+heart.rate,Heart rate (bpm),bpm,,Numeric
+temperature,Body temperature,,,Numeric
+NYHA.cardiac.function.classification,NYHA heart failure functional class,,,I / II / III / IV
+Killip.grade,Killip heart failure severity grade,,,I / II / III / IV
+LVEF,Left ventricular ejection fraction (%),%,In-hospital echocardiography,0-100%
+left.ventricular.end.diastolic.diameter.LV,Left ventricular end-diastolic diameter,mm,In-hospital echocardiography,Numeric
+myocardial.infarction,Prior myocardial infarction,,,"0=No, 1=Yes"
+congestive.heart.failure,Congestive heart failure comorbidity indicator,,,"0=No, 1=Yes"
+diabetes,Comorbid diabetes mellitus,,,"0=No, 1=Yes"
+hypertension,Comorbid hypertension,,,"0=No, 1=Yes"
+liver.disease,Moderate to severe liver disease (Charlson comorbidity),,,"0=No, 1=Yes"
+acute.renal.failure,Acute renal failure indicator,,,"0=No, 1=Yes"
+CCI.score,Charlson comorbidity index score,,,Numeric
+creatinine.enzymatic.method,Serum creatinine measured by enzymatic assay,umol/L,,Numeric
+glomerular.filtration.rate,Estimated glomerular filtration rate,mL/min,,Numeric
+white.blood.cell,White blood cell count (10^9/L),10^9/L,,Numeric
+prothrombin.time,Prothrombin time (seconds),seconds,,Numeric
+sodium,Serum sodium,mmol/L,,Numeric
+potassium,Serum potassium,mmol/L,,Numeric
+alanine.aminotransferase,Serum alanine aminotransferase,U/L,,Numeric
+BNP,Brain natriuretic peptide,pg/mL,,Numeric
+troponin,Cardiac troponin,ng/mL,,Numeric
+high.sensitivity.C.reactive.protein,High-sensitivity C-reactive protein,mg/L,,Numeric
+total.cholesterol,Serum total cholesterol,mmol/L,,Numeric
+lactate,Arterial lactate,mmol/L,,Numeric
+Glasgow.coma.scale,Glasgow coma scale total score,,,Numeric
+eye.opening,GCS eye opening subscore,,,Numeric
+verbal.response,GCS verbal response subscore,,,Numeric
+movement,GCS motor movement subscore,,,Numeric
+admission.way,Route of admission,,,Emergency / Non-emergency
+admission.ward,Hospital admission ward,,,Text
+visit.times,Number of hospital visits,,,Numeric
+admission.date,Hospital admission calendar date,,,YYYY-MM-DD
+respiratory.support,In-hospital respiratory support therapy,,During hospitalization,Yes / No
+oxygen.inhalation,Supplemental oxygen therapy,,During hospitalization,Yes / No
+discharge.department,Department at hospital discharge,,At discharge,Text
+dischargeDay,Length of hospital stay in days,days,At discharge,Numeric
+DestinationDischarge,Destination discharge location after hospitalization,,At discharge,Home / HealthcareFacility / Unknown / Died
+outcome.during.hospitalization,Vital status during index hospitalization,,During stay,Alive / Dead / DischargeAgainstOrder
+re.admission.within.28.days,Re-admission within 28 days,,Post-discharge,"0=No, 1=Yes"
+re.admission.within.3.months,Re-admission within 3 months,,Post-discharge,"0=No, 1=Yes"
+re.admission.within.6.months,Re-admission within 6 months,,Post-discharge,"0=No, 1=Yes"
+death.within.28.days,Mortality within 28 days,,Post-discharge,"0=No, 1=Yes"
+death.within.3.months,Mortality within 3 months,,Post-discharge,"0=No, 1=Yes"
+death.within.6.months,Mortality within 6 months,,Post-discharge,"0=No, 1=Yes"
+time.of.death..days.from.admission.,Days from admission to death,days,Post-discharge,Numeric
+re.admission.time..days.from.admission.,Days from admission to readmission,days,Post-discharge,Numeric
+return.to.emergency.department.within.6.months,Return to emergency department within 6 months,,Post-discharge,"0=No, 1=Yes"
+time.to.emergency.department.within.6.months,Days to emergency department return within 6 months,days,Post-discharge,Numeric
+follow.up.status,Post-discharge telephone follow-up completion status,,Post-discharge,Completed / Lost

@@ -1,0 +1,3 @@
+patient_id,age,clinical_note,re.admission.within.28.days
+CANARY_PATIENT_XYZ_998877,64,CANARY_SECRET_VAL_445566,1
+CANARY_PATIENT_ABC_112233,not_a_number_CANARY_ERR_778899,ok,0

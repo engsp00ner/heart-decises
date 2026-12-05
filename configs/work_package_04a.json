@@ -1,0 +1,193 @@
+{
+  "protocol_version": "v1.0",
+  "wp04a_version": "wp04a-v1.0",
+  "protected_output_root": "F:/Protected_Research_Results/work_package_04a",
+  "preserved_candidates": [
+    {
+      "candidate_id": "C01",
+      "wp02_experiment_id": "E01_FS_B_logistic_regression",
+      "model_family": "logistic_regression",
+      "feature_set": "FS_B",
+      "predictor_configuration": "full_FS_B",
+      "method": "full",
+      "k": 0,
+      "optimize": false,
+      "fixed_params": {
+        "C": 0.5,
+        "l1_ratio": 0.0,
+        "solver": "lbfgs",
+        "max_iter": 2000
+      },
+      "proposed_wp04b_role": "primary_full_feature_exploratory_reference",
+      "reference_actual_wp02_metrics": {
+        "average_precision": 0.120794,
+        "auroc": 0.630337,
+        "brier": 0.069470
+      },
+      "reference_actual_wp03_calibration": {
+        "raw_brier": 0.069470,
+        "sigmoid_brier": 0.064240,
+        "raw_log_loss": 0.290488,
+        "sigmoid_log_loss": 0.249292,
+        "sigmoid_slope": 1.414785
+      }
+    },
+    {
+      "candidate_id": "C02",
+      "wp02_experiment_id": "E06_xgboost_full",
+      "model_family": "xgboost",
+      "feature_set": "FS_B",
+      "predictor_configuration": "full_FS_B",
+      "method": "full",
+      "k": 0,
+      "optimize": true,
+      "fixed_params": {},
+      "proposed_wp04b_role": "tree_based_comparator",
+      "reference_actual_wp02_metrics": {
+        "average_precision": 0.120266,
+        "auroc": 0.628460,
+        "brier": 0.064352
+      },
+      "reference_actual_wp03_calibration": {
+        "raw_brier": 0.064352,
+        "sigmoid_brier": 0.063919,
+        "raw_log_loss": 0.250644,
+        "sigmoid_log_loss": 0.246422,
+        "sigmoid_slope": 1.250262
+      }
+    },
+    {
+      "candidate_id": "C03",
+      "wp02_experiment_id": "E04_logistic_regression_l1_30",
+      "model_family": "logistic_regression",
+      "feature_set": "FS_B",
+      "predictor_configuration": "reduced_top_30_original_predictors",
+      "method": "l1",
+      "k": 30,
+      "optimize": false,
+      "fixed_params": {
+        "C": 0.5,
+        "l1_ratio": 1.0,
+        "solver": "saga",
+        "ranker_C": 0.1,
+        "max_iter": 5000
+      },
+      "proposed_wp04b_role": "primary_feature_efficiency_candidate",
+      "reference_actual_wp02_metrics": {
+        "average_precision": 0.117010,
+        "auroc": 0.630570,
+        "brier": 0.067024
+      },
+      "reference_actual_wp03_calibration": {
+        "raw_brier": 0.067024,
+        "sigmoid_brier": 0.064299,
+        "raw_log_loss": 0.267004,
+        "sigmoid_log_loss": 0.249309,
+        "sigmoid_slope": 0.996503
+      }
+    },
+    {
+      "candidate_id": "C04",
+      "wp02_experiment_id": "E06_nested_logistic_regression",
+      "model_family": "logistic_regression",
+      "feature_set": "FS_B",
+      "predictor_configuration": "adaptive_nested_full_or_reduced_FS_B",
+      "method": "adaptive",
+      "k": 0,
+      "optimize": true,
+      "fixed_params": {},
+      "proposed_wp04b_role": "nested_methodological_comparator",
+      "reference_actual_wp02_metrics": {
+        "average_precision": 0.108366,
+        "auroc": 0.636194,
+        "brier": 0.067024
+      },
+      "reference_actual_wp03_calibration": {
+        "raw_brier": 0.067024,
+        "sigmoid_brier": 0.064429,
+        "raw_log_loss": 0.255690,
+        "sigmoid_log_loss": 0.249359,
+        "sigmoid_slope": 2.093268
+      }
+    }
+  ],
+  "reference_cohort_counts": {
+    "cohort_A": {"total": 2008, "events": 140},
+    "cohort_B": {"total": 1992, "events": 140},
+    "cohort_C": {"total": 1301, "events": 82},
+    "cohort_A_early_event_sensitivity": {"total": 1976, "events": 138},
+    "development_cohort_A": {"total": 1606, "events": 112},
+    "holdout_cohort_A": {"total": 402, "events": 28}
+  },
+  "priority_timing_watchlist": [
+    "D.dimer",
+    "sodium",
+    "NYHA.cardiac.function.classification",
+    "total.bile.acid",
+    "cystatin",
+    "pH",
+    "calcium",
+    "BMI",
+    "Killip.grade",
+    "CCI.score",
+    "admission.ward"
+  ],
+  "sensitivity_cohorts": [
+    "cohort_B",
+    "cohort_C",
+    "cohort_A_early_event_sensitivity"
+  ],
+  "refit_candidates": ["C01", "C02", "C03"],
+  "bootstrap": {
+    "n_replicates": 2000,
+    "confidence_level": 0.95,
+    "seed": 20260401,
+    "stratified": true,
+    "sparse_event_warning_threshold": 200
+  },
+  "calibration": {
+    "preferred_method": "sigmoid",
+    "nested_sub_inner_folds": 3,
+    "log_loss_eps": 1e-15,
+    "logit_eps": 1e-6
+  },
+  "missingness": {
+    "patient_strata_bounds": [0.05, 0.15],
+    "run_no_indicator_sensitivity": true,
+    "run_xgboost_median_sensitivity": true
+  },
+  "subgroups": {
+    "min_cell_count_privacy": 5,
+    "min_subgroup_n_reliable": 30,
+    "min_subgroup_events_reliable": 10
+  },
+  "decision_curve": {
+    "threshold_min": 0.02,
+    "threshold_max": 0.30,
+    "threshold_step": 0.01,
+    "anchor_thresholds": [0.05, 0.07, 0.10, 0.15, 0.20, 0.25],
+    "sensitivity_check_thresholds": [0.05, 0.07, 0.10],
+    "threshold_validity": "exploratory_no_established_clinical_guideline_threshold"
+  },
+  "wp04b_holdout_protocol": {
+    "primary_candidate": "C03",
+    "co_primary_full_reference": "C01",
+    "comparators": ["C01", "C02", "C04"],
+    "primary_metric": "average_precision",
+    "secondary_metrics": [
+      "auroc",
+      "brier",
+      "brier_skill_score_vs_dev_prevalence",
+      "log_loss",
+      "calibration_intercept",
+      "calibration_slope",
+      "net_benefit_at_anchors"
+    ],
+    "calibration_method": "sigmoid",
+    "operating_thresholds": [0.05, 0.07, 0.10, 0.15, 0.20, 0.50],
+    "holdout_bootstrap_seed": 20260501,
+    "n_replicates": 2000,
+    "confidence_level": 0.95,
+    "reporting_order": ["C03", "C01", "C02", "C04"]
+  }
+}

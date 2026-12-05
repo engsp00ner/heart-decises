@@ -1,0 +1,167 @@
+{
+  "protocol_version": "v1.0",
+  "wp03_version": "wp03-v1.0",
+  "protected_output_root": "F:/Protected_Research_Results/work_package_03",
+  "preserved_candidates": [
+    {
+      "candidate_id": "C01",
+      "wp02_experiment_id": "E01_FS_B_logistic_regression",
+      "model_family": "logistic_regression",
+      "feature_set": "FS_B",
+      "predictor_configuration": "full_FS_B",
+      "method": "full",
+      "k": 0,
+      "optimize": false,
+      "fixed_params": {
+        "C": 0.5,
+        "l1_ratio": 0.0,
+        "solver": "lbfgs",
+        "max_iter": 2000
+      },
+      "feature_selection_procedure": "None (all approved FS-B baseline predictors retained; constant/all-missing dropped inside training fold preprocessor).",
+      "hyperparameter_configuration": "Fixed prespecified default L2 logistic regression (C=0.5, solver='lbfgs', l1_ratio=0.0, unweighted empirical prevalence).",
+      "reference_actual_wp02_metrics": {
+        "average_precision": 0.120794,
+        "auroc": 0.630337,
+        "brier": 0.069470
+      },
+      "selection_bias_tier": "tier_1_fixed_baseline_posthoc_shortlisted",
+      "shortlisting_rationale": "Highest exploratory FS-B baseline AP in verified WP02 (0.120794); mandatory linear clinical benchmark retained across WP02 and WP03.",
+      "statistical_limitations": "Tier 1: Fixed procedure per outer fold (no inner hyperparameter or feature search), so outer OOF predictions are unbiased for this single fixed specification, BUT C01 was shortlisted after inspecting outer WP02 results across 12 baseline experiments (post-selection optimism applies to global cross-candidate ranking).",
+      "calibration_compatibility": "High compatibility: continuous well-dispersed log-odds support both Platt/sigmoid scaling (2 parameters) and isotonic calibration, though sparse events (112 dev positives) favor parsimonious sigmoid scaling."
+    },
+    {
+      "candidate_id": "C02",
+      "wp02_experiment_id": "E06_xgboost_full",
+      "model_family": "xgboost",
+      "feature_set": "FS_B",
+      "predictor_configuration": "full_FS_B",
+      "method": "full",
+      "k": 0,
+      "optimize": true,
+      "fixed_params": {},
+      "feature_selection_procedure": "None (all approved FS-B baseline predictors retained; native NaN sparsity-aware splitting in XGBoost).",
+      "hyperparameter_configuration": "Nested 3-fold inner-CV mean AP search over WP02 prespecified 2-point XGBoost grid (max_depth in {2, 3}, learning_rate in {0.03, 0.05}, reg_lambda in {10, 5}, n_estimators in {150, 200}) refitted on each outer training fold.",
+      "reference_actual_wp02_metrics": {
+        "average_precision": 0.120266,
+        "auroc": 0.628460,
+        "brier": 0.064352
+      },
+      "selection_bias_tier": "tier_2_inner_tuned_outer_family_shortlisted",
+      "shortlisting_rationale": "Top tree-based full-feature candidate in actual verified WP02 (AP=0.120266, lowest exploratory Brier=0.064352); captures potential non-linear interactions and native missingness patterns.",
+      "statistical_limitations": "Tier 2: Hyperparameter tuning is nested inside each outer training fold, BUT the xgboost family was shortlisted via outer FS-B baseline OOF comparison against Random Forest and LightGBM (outer family-selection optimism).",
+      "calibration_compatibility": "Moderate-to-high compatibility: regularized shallow boosted trees can exhibit mild probability compression or boundary clustering; requires nested out-of-fold calibration before probability interpretation or DCA."
+    },
+    {
+      "candidate_id": "C03",
+      "wp02_experiment_id": "E04_logistic_regression_l1_30",
+      "model_family": "logistic_regression",
+      "feature_set": "FS_B",
+      "predictor_configuration": "reduced_top_30_original_predictors",
+      "method": "l1",
+      "k": 30,
+      "optimize": false,
+      "fixed_params": {
+        "C": 0.5,
+        "l1_ratio": 1.0,
+        "solver": "saga",
+        "ranker_C": 0.1,
+        "max_iter": 5000
+      },
+      "feature_selection_procedure": "Training-fold-only L1-penalized logistic regression (solver='saga', l1_ratio=1.0, C=0.1, max_iter=5000) summing absolute encoded coefficients per original predictor, selecting top min(30, p) original predictors with alphabetical tie-breaking.",
+      "hyperparameter_configuration": "Fixed downstream L2 logistic regression (C=0.5, solver='lbfgs', unweighted) fitted on the training-fold-selected top-30 predictors.",
+      "reference_actual_wp02_metrics": {
+        "average_precision": 0.117010,
+        "auroc": 0.630570,
+        "brier": 0.067024
+      },
+      "selection_bias_tier": "tier_2_fold_local_fixed_k_outer_method_k_shortlisted",
+      "shortlisting_rationale": "Strongest parsimonious fixed-k clinical model in actual verified WP02 (AP=0.117010, AUROC=0.630570) reducing 108 predictors to 30 clinically interpretable admission-day predictors.",
+      "statistical_limitations": "Tier 2: L1 top-30 selection is strictly training-fold local within each outer fold, BUT choosing (method='l1', k=30) over {mi, l1, shap} x {30, 20, 10, 5} used outer E04 development results. Furthermore, fold-specific top-30 lists vary under correlated clinical labs.",
+      "calibration_compatibility": "High compatibility: parsimonious 30-predictor linear model exhibits reduced variance relative to full FS-B, well suited to Platt/sigmoid scaling."
+    },
+    {
+      "candidate_id": "C04",
+      "wp02_experiment_id": "E06_nested_logistic_regression",
+      "model_family": "logistic_regression",
+      "feature_set": "FS_B",
+      "predictor_configuration": "adaptive_nested_full_or_reduced_FS_B",
+      "method": "adaptive",
+      "k": 0,
+      "optimize": true,
+      "fixed_params": {},
+      "feature_selection_procedure": "Two-stage nested inner-CV selection: Stage 1 chooses C in {0.1, 0.5, 1.0} on full FS-B via 3-fold inner mean AP; Stage 2 compares full FS-B vs {mi, l1, shap} x {30, 20, 10, 5} inside the same inner folds with the chosen C, then refits the winning recipe on outer training.",
+      "hyperparameter_configuration": "Fully nested staged search over C in {0.1, 0.5, 1.0} and adaptive feature-selection strategy/count per outer fold.",
+      "reference_actual_wp02_metrics": {
+        "average_precision": 0.108366,
+        "auroc": 0.636194,
+        "brier": 0.067024
+      },
+      "selection_bias_tier": "tier_3_complete_nested_prespecified_procedure",
+      "shortlisting_rationale": "Prespecified complete end-to-end nested logistic regression procedure achieving the highest exploratory AUROC (0.636194) while accounting for internal tuning and feature-selection variance inside outer CV.",
+      "statistical_limitations": "Tier 3: Unlike C01-C03, C04's outer OOF predictions reflect full end-to-end adaptive selection and tuning variance (so direct raw metric differences vs C01-C03 mix procedure variance with post-selection optimism in C01-C03). Fold-specific recipes vary across outer folds; final deployment requires freezing/fitting the complete procedure on all development data.",
+      "calibration_compatibility": "Moderate-to-high compatibility, but full nested calibration evaluation requires repeating the 2-stage adaptive inner search inside inner calibration folds (higher variance with 112 positives)."
+    }
+  ],
+  "bootstrap": {
+    "n_replicates": 2000,
+    "confidence_level": 0.95,
+    "seed": 20260301,
+    "stratified": true,
+    "sparse_event_warning_threshold": 200
+  },
+  "operating_thresholds": {
+    "prespecified": [0.05, 0.07, 0.10, 0.15, 0.20, 0.50],
+    "cross_fitted_rules": ["youden", "prevalence"]
+  },
+  "calibration": {
+    "methods": ["uncalibrated", "sigmoid", "isotonic"],
+    "nested_sub_inner_folds": 3,
+    "log_loss_eps": 1e-15,
+    "logit_eps": 1e-6,
+    "ece_bins": 10,
+    "reliability_curve_bins_large": 10,
+    "reliability_curve_bins_small": 5,
+    "small_n_cutoff": 200,
+    "parsimony_rules": {
+      "prefer_simple_over_isotonic_min_brier_gain": 0.001,
+      "prefer_simple_over_isotonic_min_logloss_gain": 0.005,
+      "max_isotonic_boundary_fraction": 0.15,
+      "sigmoid_min_slope": 0.05
+    }
+  },
+  "paired_comparisons": {
+    "primary_reference_pairs": [
+      ["C01", "C02"],
+      ["C01", "C03"],
+      ["C01", "C04"],
+      ["C02", "C03"]
+    ],
+    "supplementary_pairs": [
+      ["C02", "C04"],
+      ["C03", "C04"]
+    ],
+    "metrics": ["average_precision", "auroc", "brier", "log_loss"],
+    "multiplicity_method": "holm"
+  },
+  "decision_curve": {
+    "threshold_min": 0.02,
+    "threshold_max": 0.30,
+    "threshold_step": 0.01,
+    "summary_anchor_thresholds": [0.05, 0.07, 0.10, 0.15, 0.20, 0.25],
+    "threshold_range_label": "exploratory_prespecified_grid_0.02_to_0.30",
+    "threshold_validity": "exploratory_no_established_clinical_guideline_threshold"
+  },
+  "feature_stability": {
+    "focus_candidate_id": "C03",
+    "focus_experiment_id": "E04_logistic_regression_l1_30",
+    "top_k": 30,
+    "run_repeated_l1_stability": true,
+    "comparison_methods": ["l1", "mi", "shap"]
+  },
+  "selection_rules": {
+    "allow_multiple_candidates_when_indistinguishable": true,
+    "indistinguishable_alpha": 0.05,
+    "require_audit_pass": true
+  }
+}

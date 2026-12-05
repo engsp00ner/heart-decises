@@ -1,0 +1,121 @@
+inpatient.number,age,gender,BMI,systolic.blood.pressure,heart.rate,temperature,LVEF,NYHA.cardiac.function.classification,creatinine.enzymatic.method,BNP,troponin,prothrombin.time,white.blood.cell,lactate,provisional.missing.lab,diabetes,hypertension,rare.comorbidity,liver.disease,congestive.heart.failure,leukemia,admission.date,admission.way,admission.ward,discharge.department,dischargeDay,DestinationDischarge,outcome.during.hospitalization,re.admission.within.28.days,re.admission.within.3.months,re.admission.within.6.months,death.within.28.days,death.within.3.months,death.within.6.months,re.admission.time..days.from.admission.,follow.up.status,LVEF.duplicate.copy,undocumented.mystery.field,unusual.binary.flag
+SYNTH-HOSP-1000,85,Male,19.8,130,73,36.5,,IV,70.2,,,16.4,9.45,,?,0,1,1,1,1,0,2018-01-01,Emergency,Cardiology,Cardiology,5,Home,Alive,1,1,1,0,0,0,9,Lost,,3.09,alpha
+SYNTH-HOSP-1001,83,Female,18.4,120,103,37.2,59,III,82.0,,,15.2,12.09,,Unknown,1,1,0,0,0,0,2018-02-02,Non-emergency,Cardiology,General Medicine,9,Home,Alive,1,1,1,0,0,0,11,Completed,59,2.4,beta
+SYNTH-HOSP-1002,66,Male,19.6,143,64,36.7,47,IV,86.5,,,10.8,8.59,,N/A,1,1,0,0,1,0,2018-03-03,Non-emergency,General Medicine,Cardiology,12,Home,Alive,1,1,1,0,0,0,-2,Completed,47,8.46,beta
+SYNTH-HOSP-1003,84,male,32.2,141,94,36.4,29,II,126.1,,,16.7,13.85,,,0,1,0,0,0,0,2018-04-04,Emergency,Cardiology,General Medicine,10,Home,Alive,1,1,1,0,0,0,32,Completed,29,6.72,alpha
+SYNTH-HOSP-1004,68, Female ,20.6,140,71,37.2,,IV,153.7,,,15.7,10.09,,3.79,0,1,0,0,1,0,2018-05-05,Non-emergency,Cardiology,General Medicine,10,Home,Alive,1,1,1,0,0,0,11,Completed,,9.91,beta
+SYNTH-HOSP-1005,-5,Female,29.0,123,101,36.7,28,II,142.2,1800.3,0.367,11.0,13.13,,4.46,0,1,0,0,0,0,2018-06-06,Non-emergency,Cardiology,General Medicine,10,Home,Alive,1,1,1,0,0,0,23,Completed,28,5.13,beta
+SYNTH-HOSP-1006,150,Male,20.2,163,74,37.4,52,IV,99.9,599.6,0.898,14.6,4.91,,3.58,1,1,0,0,1,0,2018-07-07,Emergency,ICU,Cardiology,14,Home,Alive,1,1,1,0,0,0,16,Lost,52,6.37,alpha
+SYNTH-HOSP-1007,69,Female,24.1,154,91,98.6,60,II,128.0,384.8,0.797,16.5,11.69,,4.08,1,1,0,0,0,0,2018-08-08,Non-emergency,Cardiology,General Medicine,4,Home,Alive,1,1,1,0,0,0,26,Completed,60,8.88,beta
+SYNTH-HOSP-1008,61,Male,33.6,117,90,37.7,,IV,120 umol/L,1459.8,0.552,11.7,11.63,,4.42,0,1,0,0,1,0,2018-09-09,Non-emergency,ICU,Cardiology,13,Home,Alive,1,1,1,0,0,0,13,Completed,,5.4,beta
+SYNTH-HOSP-1009,52,Female,32.9,134,73,36.2,61,II,950.0,,,14.4,4.69,,4.79,0,1,0,0,0,0,2018-10-10,Emergency,Cardiology,General Medicine,12,Home,Alive,1,1,1,0,0,0,8,Completed,61,3.39,alpha
+SYNTH-HOSP-0001,83,Male,24.8,122,117,37.0,37,IV,91.2,,,18.5,10.5,,?,0,1,0,0,1,0,2018-11-11,Non-emergency,ICU,General Medicine,5,Home,Alive,1,1,1,0,0,0,10,Completed,37,3.02,beta
+SYNTH-HOSP-0001,66,Female,18.3,165,72,37.1,25,II,130.8,,,11.0,4.67,,Unknown,1,1,0,0,0,0,2018-12-12,Non-emergency,General Medicine,Cardiology,12,Home,Alive,1,1,1,0,0,0,10,Completed,25,3.51,beta
+SYNTH-HOSP-1012,76,Male,21.4,111,104,37.7,,IV,117.6,,,12.4,8.73,,N/A,0,1,0,0,1,0,invalid-date,Emergency,Cardiology,Cardiology,14,Home,Alive,1,1,1,0,0,0,16,Lost,,4.19,alpha
+SYNTH-HOSP-1013,71,Female,25.5,101,101,37.2,31,II,100.3,,,13.2,12.62,,,1,1,0,0,0,0,invalid-date,Non-emergency,Cardiology,General Medicine,6,Home,Alive,1,1,1,0,0,0,16,Completed,31,2.65,beta
+SYNTH-HOSP-1014,74,Male,22.0,104,86,37.5,60,II,65.1,2198.5,0.754,18.3,13.26,,4.94,1,1,0,0,1,0,1850-01-01,Non-emergency,General Medicine,General Medicine,7,Home,Alive,1,1,1,0,0,0,15,Completed,60,9.12,beta
+SYNTH-HOSP-1015,55,Female,24.1,144,74,37.7,54,III,102.3,12.0,0.896,14.9,11.18,,3.76,1,1,0,1,0,0,2018-04-16,Emergency,Cardiology,Cardiology,9,Home,Alive,1,0,1,1,1,1,4,Completed,54,1.45,alpha
+SYNTH-HOSP-1016,75,Male,26.0,162,68,36.2,,IV,68.0,12.0,0.54,15.9,6.35,,3.7,0,1,0,0,1,0,2018-05-17,Non-emergency,Cardiology,Cardiology,13,Home,Alive,1,1,1,0,0,0,5,Completed,,4.77,beta
+SYNTH-HOSP-1017,82,Female,27.0,135,117,36.5,45,II,86.6,32000.0,0.584,14.2,13.29,,5.09,1,1,0,0,0,0,2018-06-18,Non-emergency,ICU,Cardiology,5,Home,Alive,1,1,1,0,0,0,20,Completed,45,2.92,beta
+SYNTH-HOSP-1018,61,Male,20.1,139,114,36.2,40,III,88.5,,,14.0,9.43,,4.01,0,1,0,0,1,0,2018-07-19,Emergency,ICU,Cardiology,14,Home,Alive,0,1,1,0,0,0,170,Lost,40,3.69,alpha
+SYNTH-HOSP-1019,87,Female,19.7,112,74,36.3,31,IV,115.3,,,12.7,10.05,,4.72,1,1,0,0,0,0,2018-08-20,Non-emergency,ICU,General Medicine,12,Home,Alive,0,1,1,0,0,0,154,Completed,31,3.26,beta
+SYNTH-HOSP-0002,48,Male,19.5,149,111,36.6,,II,93.4,,,11.5,13.8,,?,1,1,0,0,1,0,2018-09-21,Non-emergency,General Medicine,General Medicine,12,Home,Alive,0,1,1,0,0,0,31,Completed,,2.01,beta
+SYNTH-HOSP-0002,89,Female,32.5,164,60,37.5,62,IV,74.8,,,11.5,7.08,,Unknown,0,1,0,0,0,0,2018-10-22,Emergency,Cardiology,General Medicine,7,Home,Alive,0,1,1,0,0,0,92,Completed,62,7.0,alpha
+SYNTH-HOSP-1022,67,Male,30.5,147,97,37.4,40,II,157.6,,,17.0,12.81,,N/A,1,1,0,0,1,0,2018-11-23,Non-emergency,ICU,General Medicine,10,Home,Alive,0,1,1,0,0,0,92,Completed,40,3.4,beta
+SYNTH-HOSP-1023,89,Female,19.7,99,112,36.9,37,III,95.0,1832.1,0.785,12.3,10.6,,,0,1,0,0,0,0,2018-12-24,Non-emergency,General Medicine,Cardiology,8,Home,Alive,0,1,1,0,0,0,118,Completed,37,6.77,beta
+SYNTH-HOSP-1024,70,Male,28.9,163,79,37.7,,II,147.7,32000.0,0.527,18.4,4.38,,4.51,0,1,0,0,1,0,2018-01-25,Emergency,General Medicine,General Medicine,13,Home,Alive,0,1,1,0,0,0,159,Lost,,2.04,alpha
+SYNTH-HOSP-1025,81,Female,21.0,100,103,36.8,58,IV,128.7,2077.5,0.666,12.1,8.31,,5.11,0,1,0,0,0,0,2018-02-26,Non-emergency,ICU,General Medicine,14,Home,Alive,0,1,1,0,0,0,60,Completed,58,7.48,beta
+SYNTH-HOSP-1026,64,Male,26.1,147,78,36.8,43,IV,72.7,1011.9,0.847,15.9,13.03,,4.55,0,1,0,0,1,0,2018-03-27,Non-emergency,ICU,Cardiology,8,Home,Alive,0,1,1,0,0,0,102,Completed,43,2.89,beta
+SYNTH-HOSP-1027,82,Female,27.7,136,87,36.9,38,IV,107.3,,,17.7,11.96,,3.79,1,1,0,0,0,0,2018-04-28,Emergency,ICU,General Medicine,5,Home,Alive,0,1,1,0,0,0,89,Completed,38,7.06,alpha
+SYNTH-HOSP-1028,59,Male,30.9,113,59,36.2,,III,121.1,,,16.6,8.55,,5.01,0,1,0,0,1,0,2018-05-01,Non-emergency,ICU,General Medicine,11,Home,Alive,0,1,1,0,0,0,131,Completed,,3.2,beta
+SYNTH-HOSP-1029,86,Female,29.0,108,107,36.8,36,IV,111.8,,,10.9,6.49,,4.94,0,1,0,0,0,0,2018-06-02,Non-emergency,General Medicine,General Medicine,11,Home,Alive,0,1,1,0,0,0,158,Completed,36,4.84,beta
+SYNTH-HOSP-1030,80,Male,25.1,115,105,37.6,53,III,135.2,,,17.2,6.77,,?,0,1,0,1,1,0,2018-07-03,Emergency,General Medicine,Cardiology,8,Home,Alive,0,0,1,0,0,0,141,Lost,53,1.7,alpha
+SYNTH-HOSP-1031,63,Female,21.8,137,78,37.6,30,II,75.1,,,13.6,5.53,,Unknown,1,1,0,0,0,0,2018-08-04,Non-emergency,General Medicine,General Medicine,9,Home,Alive,0,0,1,0,0,0,167,Completed,30,5.19,beta
+SYNTH-HOSP-1032,48,Male,21.3,148,82,37.6,,IV,154.6,190.0,0.794,15.1,8.77,,N/A,0,1,0,0,1,0,2018-09-05,Non-emergency,General Medicine,General Medicine,10,Home,Alive,0,0,1,0,0,0,166,Completed,,7.73,beta
+SYNTH-HOSP-1033,79,Female,30.8,123,89,36.5,52,III,62.9,839.1,0.614,13.7,5.65,,,0,1,0,0,0,0,2018-10-06,Emergency,Cardiology,Cardiology,10,Home,Alive,0,0,1,0,0,0,173,Completed,52,6.97,alpha
+SYNTH-HOSP-1034,50,Male,28.3,112,113,36.9,28,III,97.9,583.9,0.301,16.6,7.79,,4.78,0,1,0,0,1,0,2018-11-07,Non-emergency,General Medicine,Cardiology,11,Home,Alive,0,0,1,0,0,0,33,Completed,28,7.74,beta
+SYNTH-HOSP-1035,48,Female,34.0,139,72,37.2,27,II,155.0,558.7,0.028,11.7,5.26,,4.64,0,1,0,0,0,0,2018-12-08,Non-emergency,Cardiology,General Medicine,8,Home,Alive,0,0,1,0,0,0,123,Completed,27,2.51,beta
+SYNTH-HOSP-1036,83,Male,33.4,109,107,37.5,,III,70.8,,,10.7,7.12,,4.65,0,1,0,0,1,0,2018-01-09,Emergency,General Medicine,Cardiology,5,Home,Alive,0,0,1,0,0,0,91,Lost,,1.92,alpha
+SYNTH-HOSP-1037,64,Female,31.6,110,108,37.8,27,III,113.3,,,15.8,4.69,,4.6,1,1,0,0,0,0,2018-02-10,Non-emergency,General Medicine,General Medicine,5,Home,Alive,0,0,1,0,0,0,139,Completed,27,9.65,beta
+SYNTH-HOSP-1038,85,Male,32.3,153,103,36.4,36,IV,112.2,,,15.7,10.16,,5.06,0,1,0,0,1,0,2018-03-11,Non-emergency,General Medicine,General Medicine,13,HealthcareFacility,DischargeAgainstOrder,0,0,1,0,0,0,97,Completed,36,3.9,beta
+SYNTH-HOSP-1039,60,Female,31.3,106,75,37.6,40,III,117.0,,,15.8,7.36,,4.34,0,1,0,0,0,0,2018-04-12,Emergency,General Medicine,Cardiology,9,HealthcareFacility,DischargeAgainstOrder,0,0,1,0,0,0,95,Completed,40,4.06,alpha
+SYNTH-HOSP-1040,83,Male,29.2,130,93,36.1,,II,68.6,,,16.3,8.89,,?,0,1,0,0,1,0,2018-05-13,Non-emergency,ICU,General Medicine,14,Died,Dead,,0,1,0,0,0,154,Completed,,5.03,beta
+SYNTH-HOSP-1041,46,Female,19.5,123,83,37.3,44,IV,118.2,1120.2,0.483,13.9,11.46,,Unknown,0,1,0,0,0,0,2018-06-14,Non-emergency,ICU,General Medicine,8,Died,Dead,,0,1,1,0,0,107,Completed,44,3.26,beta
+SYNTH-HOSP-1042,52,Male,29.5,135,65,37.4,36,II,81.6,1142.6,0.655,18.3,9.25,,N/A,1,1,0,0,1,0,2018-07-15,Emergency,Cardiology,Cardiology,8,Home,UnmappedStatusCode,0,0,1,0,0,0,87,Lost,36,4.25,alpha
+SYNTH-HOSP-1043,64,Female,18.2,163,66,36.6,28,IV,89.2,2085.4,0.578,16.5,5.03,,,1,1,0,0,0,0,2018-08-16,Non-emergency,General Medicine,General Medicine,11,HealthcareFacility,DischargeAgainstOrder,0,0,1,0,0,0,141,Completed,28,4.07,beta
+SYNTH-HOSP-1044,48,Male,22.0,156,65,37.5,,III,109.2,1332.9,0.621,11.7,12.11,,5.11,1,1,0,0,1,0,2018-09-17,Non-emergency,Cardiology,Cardiology,12,Home,Alive,0,0,1,0,0,0,135,Completed,,6.46,beta
+SYNTH-HOSP-1045,84,Female,21.6,161,82,36.9,53,III,146.0,,,18.4,7.05,,4.56,0,1,0,1,0,0,2018-10-18,Emergency,ICU,Cardiology,7,Home,Alive,0,0,0,0,0,0,,Completed,53,6.63,alpha
+SYNTH-HOSP-1046,61,Male,28.6,115,73,36.4,29,II,60.3,,,14.1,9.94,,4.0,1,1,0,0,1,0,2018-11-19,Non-emergency,ICU,General Medicine,11,Home,Alive,0,0,0,0,0,0,,Completed,29,1.64,beta
+SYNTH-HOSP-1047,59,Female,32.8,120,85,36.3,39,IV,74.9,,,12.6,5.42,,3.6,0,1,0,0,0,0,2018-12-20,Non-emergency,ICU,General Medicine,11,Home,Alive,0,0,0,0,0,0,,Completed,39,2.12,beta
+SYNTH-HOSP-1048,89,Male,22.9,146,118,36.6,,IV,109.4,,,11.1,4.4,,4.23,0,1,0,0,1,0,2018-01-21,Emergency,General Medicine,Cardiology,5,Home,Alive,0,0,0,0,0,0,,Lost,,3.06,alpha
+SYNTH-HOSP-1049,88,Female,31.4,97,106,37.2,42,IV,64.0,,,16.6,8.71,,4.61,0,1,0,0,0,0,2018-02-22,Non-emergency,Cardiology,General Medicine,14,Home,Alive,0,0,0,0,0,0,,Completed,42,8.33,beta
+SYNTH-HOSP-1050,50,Male,25.5,147,79,36.6,31,II,93.0,1572.0,0.267,18.1,12.14,,?,0,1,0,0,1,0,2018-03-23,Non-emergency,General Medicine,Cardiology,9,Home,Alive,0,0,0,1,1,1,,Completed,31,3.27,beta
+SYNTH-HOSP-1051,52,Female,33.5,146,113,37.0,25,IV,146.9,1097.1,0.058,14.6,10.23,,Unknown,0,1,0,0,0,0,2018-04-24,Emergency,General Medicine,Cardiology,7,Home,Alive,0,0,0,1,1,1,,Completed,25,3.4,alpha
+SYNTH-HOSP-1052,53,Male,32.8,151,114,37.3,,II,62.9,1441.5,0.721,16.2,7.11,,N/A,1,1,0,0,1,0,2018-05-25,Non-emergency,General Medicine,Cardiology,7,Home,Alive,0,0,0,1,1,1,,Completed,,9.93,beta
+SYNTH-HOSP-1053,52,Female,25.4,110,99,37.5,56,IV,89.2,1596.1,0.38,14.4,8.72,,,0,1,0,0,0,0,2018-06-26,Non-emergency,Cardiology,General Medicine,7,Home,Alive,0,0,0,0,1,1,,Completed,56,9.3,beta
+SYNTH-HOSP-1054,77,Male,29.9,112,113,36.2,51,III,153.4,,,14.6,12.21,,3.98,1,1,0,0,1,0,2018-07-27,Emergency,ICU,General Medicine,6,Home,Alive,0,0,0,0,1,1,,Lost,51,5.02,alpha
+SYNTH-HOSP-1055,75,Female,23.5,165,106,37.0,54,III,147.0,,,18.3,6.39,,4.15,0,1,0,0,0,0,2018-08-28,Non-emergency,General Medicine,Cardiology,9,Home,Alive,0,0,0,0,0,1,,Completed,54,7.7,beta
+SYNTH-HOSP-1056,90,Male,32.6,143,82,37.8,,IV,158.1,,,14.5,4.37,,4.35,0,1,0,0,1,0,2018-09-01,Non-emergency,Cardiology,General Medicine,5,Home,Alive,0,0,0,0,0,1,,Completed,,5.73,beta
+SYNTH-HOSP-1057,74,Female,18.2,113,84,37.6,34,II,106.9,,,18.3,7.39,,4.68,0,1,0,0,0,0,2018-10-02,Emergency,General Medicine,General Medicine,9,Home,Alive,0,0,0,0,0,0,,Completed,34,6.64,alpha
+SYNTH-HOSP-1058,76,Male,32.0,99,97,36.2,65,IV,152.1,,,18.5,11.47,,4.24,1,1,0,0,1,0,2018-11-03,Non-emergency,ICU,Cardiology,11,Home,Alive,0,0,0,0,0,0,,Completed,65,2.5,beta
+SYNTH-HOSP-1059,64,Female,32.5,100,78,37.5,43,III,97.5,448.4,0.483,15.0,11.93,,3.79,1,1,0,0,0,0,2018-12-04,Non-emergency,General Medicine,Cardiology,11,Home,Alive,0,0,0,0,0,0,,Completed,43,9.22,beta
+SYNTH-HOSP-1060,54,Male,21.7,127,87,36.5,,II,149.9,1103.8,0.266,14.9,4.74,,?,0,1,0,1,1,0,2018-01-05,Emergency,ICU,General Medicine,14,Home,Alive,0,0,0,0,0,0,,Lost,,9.66,alpha
+SYNTH-HOSP-1061,89,Female,22.0,133,70,37.8,55,II,83.7,1322.4,0.522,18.4,6.95,,Unknown,0,1,0,0,0,0,2018-02-06,Non-emergency,ICU,General Medicine,8,Home,Alive,0,0,0,0,0,0,,Completed,55,1.07,beta
+SYNTH-HOSP-1062,88,Male,30.5,101,116,37.1,56,III,137.6,621.7,0.724,12.3,5.9,,N/A,1,1,0,0,1,0,2018-03-07,Non-emergency,ICU,Cardiology,14,Home,Alive,0,0,0,0,0,0,,Completed,56,1.87,beta
+SYNTH-HOSP-1063,85,Female,28.3,134,108,36.8,62,III,133.2,,,11.2,6.95,,,0,1,0,0,0,0,2018-04-08,Emergency,Cardiology,Cardiology,6,Home,Alive,0,0,0,0,0,0,,Completed,62,8.08,alpha
+SYNTH-HOSP-1064,68,Male,26.5,129,111,36.4,,III,156.7,,,12.9,12.7,,4.87,0,1,0,0,1,0,2018-05-09,Non-emergency,Cardiology,Cardiology,7,Home,Alive,0,0,0,0,0,0,,Completed,,8.74,beta
+SYNTH-HOSP-1065,91,Female,28.8,145,112,37.5,48,II,139.1,,,10.6,9.37,,4.27,0,1,0,0,0,0,2018-06-10,Non-emergency,ICU,General Medicine,13,Home,Alive,0,0,0,0,0,0,,Completed,48,4.43,beta
+SYNTH-HOSP-1066,85,Male,33.0,108,101,36.5,26,IV,148.4,,,15.0,13.15,,3.88,1,1,0,0,1,0,2018-07-11,Emergency,General Medicine,General Medicine,14,Home,Alive,0,0,0,0,0,0,,Lost,26,4.67,alpha
+SYNTH-HOSP-1067,53,Female,18.7,99,77,37.8,32,II,83.5,,,14.8,7.89,,4.13,0,1,0,0,0,0,2018-08-12,Non-emergency,ICU,General Medicine,13,Home,Alive,0,0,0,0,0,0,,Completed,32,7.68,beta
+SYNTH-HOSP-1068,54,Male,32.2,107,111,36.9,,III,153.9,723.5,0.624,12.2,8.45,,3.9,0,1,0,0,1,0,2018-09-13,Non-emergency,ICU,General Medicine,12,Home,Alive,0,0,0,0,0,0,,Completed,,9.12,beta
+SYNTH-HOSP-1069,86,Female,23.7,145,75,36.4,32,III,69.2,584.8,0.579,18.3,4.51,,4.07,0,1,0,0,0,0,2018-10-14,Emergency,ICU,Cardiology,5,Home,Alive,0,0,0,0,0,0,,Completed,32,8.47,alpha
+SYNTH-HOSP-1070,80,Male,21.3,122,110,37.6,46,II,138.9,1371.8,0.257,18.4,13.88,,?,0,1,0,0,1,0,2018-11-15,Non-emergency,Cardiology,Cardiology,14,Home,Alive,0,0,0,0,0,0,,Completed,46,8.8,beta
+SYNTH-HOSP-1071,53,Female,18.2,125,95,36.7,36,III,65.2,1670.5,0.478,16.5,8.76,,Unknown,0,1,0,0,0,0,2018-12-16,Non-emergency,ICU,Cardiology,11,Home,Alive,0,0,0,0,0,0,,Completed,36,5.53,beta
+SYNTH-HOSP-1072,84,Male,18.7,161,77,36.9,,II,66.1,,,14.3,8.02,,N/A,0,1,0,0,1,0,2018-01-17,Emergency,General Medicine,General Medicine,5,Home,Alive,0,0,0,0,0,0,,Lost,,9.09,alpha
+SYNTH-HOSP-1073,65,Female,27.7,103,66,36.6,65,IV,114.8,,,13.1,13.95,,,0,1,0,0,0,0,2018-02-18,Non-emergency,General Medicine,General Medicine,5,Home,Alive,0,0,0,0,0,0,,Completed,65,8.14,beta
+SYNTH-HOSP-1074,52,Male,31.6,165,104,37.6,52,III,148.8,,,13.8,12.27,,4.18,0,1,0,0,1,0,2018-03-19,Non-emergency,General Medicine,General Medicine,9,Home,Alive,0,0,0,0,0,0,,Completed,52,6.99,beta
+SYNTH-HOSP-1075,68,Female,33.3,155,62,36.3,30,II,103.2,,,16.5,7.73,,3.72,1,1,0,1,0,0,2018-04-20,Emergency,ICU,General Medicine,14,Home,Alive,0,0,0,0,0,0,,Completed,30,2.1,alpha
+SYNTH-HOSP-1076,67,Male,32.0,149,113,37.7,,II,156.8,,,15.3,7.52,,4.48,1,1,0,0,1,0,2018-05-21,Non-emergency,ICU,General Medicine,7,Home,Alive,0,0,0,0,0,0,,Completed,,8.63,beta
+SYNTH-HOSP-1077,67,Female,31.5,142,65,37.4,61,II,140.7,1882.6,0.877,17.0,10.14,,4.59,1,1,0,0,0,0,2018-06-22,Non-emergency,ICU,General Medicine,4,Home,Alive,0,0,0,0,0,0,,Completed,61,2.62,beta
+SYNTH-HOSP-1078,89,Male,30.2,138,80,36.1,34,IV,125.7,292.7,0.669,18.3,4.92,,4.4,0,1,0,0,1,0,2018-07-23,Emergency,General Medicine,General Medicine,6,Home,Alive,0,0,0,0,0,0,,Lost,34,4.33,alpha
+SYNTH-HOSP-1079,91,Female,23.2,105,114,36.2,35,IV,65.0,317.2,0.404,13.9,10.07,,4.2,1,1,0,0,0,0,2018-08-24,Non-emergency,ICU,Cardiology,9,Home,Alive,0,0,0,0,0,0,,Completed,35,4.87,beta
+SYNTH-HOSP-1080,63,Male,28.9,157,91,37.2,,II,82.1,2168.1,0.059,12.1,13.45,,?,0,1,0,0,1,0,2018-09-25,Non-emergency,General Medicine,General Medicine,9,Home,Alive,0,0,0,0,0,0,,Completed,,2.08,beta
+SYNTH-HOSP-1081,76,Female,30.0,117,66,36.7,39,IV,115.9,,,15.8,7.54,,Unknown,0,1,0,0,0,0,2018-10-26,Emergency,ICU,Cardiology,10,Home,Alive,0,0,0,0,0,0,,Completed,39,1.17,alpha
+SYNTH-HOSP-1082,49,Male,31.8,149,94,36.8,65,III,89.0,,,13.7,13.66,,N/A,1,1,0,0,1,0,2018-11-27,Non-emergency,ICU,General Medicine,9,Home,Alive,0,0,0,0,0,0,,Completed,65,1.79,beta
+SYNTH-HOSP-1083,51,Female,21.9,146,91,36.2,44,IV,94.0,,,13.2,5.68,,,0,1,0,0,0,0,2018-12-28,Non-emergency,Cardiology,Cardiology,9,Home,Alive,0,0,0,0,0,0,,Completed,44,4.16,beta
+SYNTH-HOSP-1084,86,Male,31.0,125,64,36.3,,II,77.3,,,11.7,11.59,,3.63,0,1,0,0,1,0,2018-01-01,Emergency,ICU,General Medicine,11,Home,Alive,0,0,0,0,0,0,,Lost,,7.79,alpha
+SYNTH-HOSP-1085,82,Female,25.2,136,113,37.8,45,II,104.0,,,14.3,10.31,,4.85,0,1,0,0,0,0,2018-02-02,Non-emergency,General Medicine,Cardiology,8,Home,Alive,0,0,0,0,0,0,,Completed,45,5.16,beta
+SYNTH-HOSP-1086,47,Male,18.9,131,62,37.2,30,IV,119.4,938.2,0.526,18.1,11.39,,3.57,0,1,0,0,1,0,2018-03-03,Non-emergency,ICU,Cardiology,9,Home,Alive,0,0,0,0,0,0,,Completed,30,6.45,beta
+SYNTH-HOSP-1087,77,Female,20.4,102,86,36.3,46,IV,68.4,1474.6,0.045,16.2,13.91,,4.39,0,1,0,0,0,0,2018-04-04,Emergency,General Medicine,General Medicine,8,Home,Alive,0,0,0,0,0,0,,Completed,46,4.49,alpha
+SYNTH-HOSP-1088,66,Male,28.9,101,108,37.2,,III,66.6,343.7,0.614,12.8,11.24,,4.62,0,1,0,0,1,0,2018-05-05,Non-emergency,Cardiology,General Medicine,5,Home,Alive,0,0,0,0,0,0,,Completed,,6.24,beta
+SYNTH-HOSP-1089,54,Female,32.7,134,99,37.3,50,II,119.5,2072.9,0.286,13.5,11.92,,4.88,0,1,0,0,0,0,2018-06-06,Non-emergency,ICU,Cardiology,14,Home,Alive,0,0,0,0,0,0,,Completed,50,7.03,beta
+SYNTH-HOSP-1090,77,Male,23.8,141,77,36.4,38,III,154.8,,,14.4,6.27,,?,1,1,0,1,1,0,2018-07-07,Emergency,Cardiology,General Medicine,5,Home,Alive,,0,0,0,0,0,,Lost,38,5.57,alpha
+SYNTH-HOSP-1091,79,Female,31.4,162,60,37.2,64,II,119.7,,,11.7,5.81,,Unknown,0,1,0,0,0,0,2018-08-08,Non-emergency,ICU,Cardiology,11,Home,Alive,,0,0,0,0,0,,Completed,64,1.39,beta
+SYNTH-HOSP-1092,68,Male,28.8,125,86,37.1,,IV,138.4,,,12.4,6.39,,N/A,0,1,0,0,1,0,2018-09-09,Non-emergency,General Medicine,Cardiology,9,Home,Alive,9,0,0,0,0,0,,Completed,,7.1,beta
+SYNTH-HOSP-1093,81,Female,33.8,154,107,36.6,49,IV,112.7,,,18.2,12.17,,,0,1,0,0,0,0,2018-10-10,Emergency,Cardiology,General Medicine,4,Home,Alive,0,0,0,0,0,0,,Completed,49,6.77,alpha
+SYNTH-HOSP-1094,68,Male,26.9,108,103,37.5,32,III,68.4,,,11.8,8.49,,4.37,0,1,0,0,1,0,2018-11-11,Non-emergency,Cardiology,Cardiology,11,Home,Alive,0,0,0,0,0,0,,Completed,32,8.96,beta
+SYNTH-HOSP-1095,46,Female,24.6,145,90,36.7,49,II,97.5,207.8,0.838,17.2,10.5,,4.85,1,1,0,0,0,0,2018-12-12,Non-emergency,General Medicine,General Medicine,6,Home,Alive,0,0,0,0,0,0,,Completed,49,7.83,beta
+SYNTH-HOSP-1096,75,Male,25.2,95,115,36.2,,III,81.6,456.5,0.847,15.4,8.23,,4.82,1,1,0,0,1,0,2018-01-13,Emergency,Cardiology,Cardiology,7,Home,Alive,0,0,0,0,0,0,,Lost,,4.78,alpha
+SYNTH-HOSP-1097,84,Female,25.3,109,111,37.6,63,IV,61.6,1206.5,0.225,11.6,8.29,,4.55,1,1,0,0,0,0,2018-02-14,Non-emergency,General Medicine,Cardiology,14,Home,Alive,0,0,0,0,0,0,,Completed,63,7.01,beta
+,78,Male,33.6,103,91,37.0,57,IV,62.0,1940.3,0.049,13.6,7.73,,4.77,0,1,0,0,1,0,2018-03-15,Non-emergency,Cardiology,General Medicine,7,Home,Alive,0,0,0,0,0,0,,Completed,57,7.6,beta
+,85,Female,19.7,137,66,36.2,59,III,141.4,,,11.9,11.79,,4.29,0,1,0,0,0,0,2018-04-16,Emergency,ICU,Cardiology,6,Home,Alive,0,0,0,0,0,0,,Completed,59,1.57,alpha
+SYNTH-HOSP-1100,74,Male,18.6,120,60,37.4,,II,91.6,,,13.0,7.98,,?,0,1,0,0,1,0,2018-05-17,Non-emergency,General Medicine,General Medicine,4,Home,Alive,0,0,0,0,0,0,,Completed,,7.78,beta
+SYNTH-HOSP-1101,57,Female,22.6,101,113,37.2,42,II,139.9,,,14.0,8.0,,Unknown,0,1,0,0,0,0,2018-06-18,Non-emergency,General Medicine,General Medicine,6,Home,Alive,0,0,0,0,0,0,,Completed,42,5.47,beta
+SYNTH-HOSP-1102,76,Male,23.9,161,75,37.5,52,II,103.1,,,18.5,5.8,,N/A,1,1,0,0,1,0,2018-07-19,Emergency,Cardiology,Cardiology,9,Home,Alive,0,0,0,0,0,0,,Lost,52,6.95,alpha
+SYNTH-HOSP-1103,64,Female,25.1,149,68,37.3,47,III,64.2,,,17.5,7.53,,,0,1,0,0,0,0,2018-08-20,Non-emergency,General Medicine,Cardiology,5,Home,Alive,0,0,0,0,0,0,,Completed,47,7.04,beta
+SYNTH-HOSP-1104,70,Male,23.8,115,118,36.2,,IV,127.8,1048.3,0.122,12.4,10.45,,4.12,0,1,0,0,1,0,2018-09-21,Non-emergency,Cardiology,Cardiology,14,Home,Alive,0,0,0,0,0,0,,Completed,,5.05,beta
+SYNTH-HOSP-1105,68,Female,24.0,104,94,36.3,48,III,91.4,721.3,0.865,10.7,5.86,,4.38,0,1,0,1,0,0,2018-10-22,Emergency,Cardiology,General Medicine,8,Home,Alive,0,0,0,0,0,0,,Completed,48,7.34,alpha
+SYNTH-HOSP-1106,58,Male,33.9,131,102,37.7,56,II,72.3,1898.3,0.412,17.7,8.45,,3.65,0,1,0,0,1,0,2018-11-23,Non-emergency,General Medicine,General Medicine,5,Home,Alive,0,0,0,0,0,0,,Completed,56,5.95,beta
+SYNTH-HOSP-1107,63,Female,32.3,115,103,37.3,65,II,139.4,1192.9,0.118,12.1,5.39,,4.84,1,1,0,0,0,0,2018-12-24,Non-emergency,ICU,General Medicine,11,Home,Alive,0,0,0,0,0,0,,Completed,65,8.23,beta
+SYNTH-HOSP-1108,80,Male,20.1,106,62,36.6,,IV,131.9,,,14.7,11.69,,4.9,1,1,0,0,1,0,2018-01-25,Emergency,General Medicine,Cardiology,11,Home,Alive,0,0,0,0,0,0,,Lost,,5.19,alpha
+SYNTH-HOSP-1109,78,Female,23.5,165,98,37.1,33,III,110.3,,,17.4,12.31,,4.38,0,1,0,0,0,0,2018-02-26,Non-emergency,Cardiology,General Medicine,7,Home,Alive,0,0,0,0,0,0,,Completed,33,4.11,beta
+SYNTH-HOSP-1110,78,Male,32.3,105,74,36.4,60,III,72.5,,,12.9,9.33,,?,0,1,0,0,1,0,2018-03-27,Non-emergency,Cardiology,Cardiology,6,Home,Alive,0,0,0,0,0,0,,Completed,60,6.93,beta
+SYNTH-HOSP-1111,91,Female,32.4,138,111,37.7,27,II,68.1,,,18.1,11.71,,Unknown,1,1,0,0,0,0,2018-04-28,Emergency,Cardiology,General Medicine,13,Home,Alive,0,0,0,0,0,0,,Completed,27,6.75,alpha
+SYNTH-HOSP-1112,76,Male,32.2,164,76,37.2,,III,108.3,,,16.9,10.85,,N/A,1,1,0,0,1,0,2018-05-01,Non-emergency,Cardiology,Cardiology,6,Home,Alive,0,0,0,0,0,0,,Completed,,4.96,beta
+SYNTH-HOSP-1113,75,Female,25.4,138,96,36.3,45,IV,158.8,858.0,0.365,16.6,9.15,,,1,1,0,0,0,0,2018-06-02,Non-emergency,Cardiology,General Medicine,5,Home,Alive,0,0,0,0,0,0,,Completed,45,3.41,beta
+SYNTH-HOSP-1114,60,Male,20.3,101,76,37.7,64,III,84.8,1923.9,0.152,13.1,9.78,,4.03,0,1,0,0,1,0,2018-07-03,Emergency,General Medicine,General Medicine,11,Home,Alive,0,0,0,0,0,0,,Lost,64,8.91,alpha
+SYNTH-HOSP-1115,76,Female,18.4,145,90,36.9,40,II,118.3,249.7,0.26,15.3,12.43,,4.64,1,1,0,0,0,0,2018-08-04,Non-emergency,Cardiology,Cardiology,10,Home,Alive,0,0,0,0,0,0,,Completed,40,2.21,beta
+SYNTH-HOSP-1116,61,Male,29.6,146,81,36.2,,II,117.0,549.0,0.502,11.1,9.04,,4.8,1,1,0,0,1,0,2018-09-05,Non-emergency,ICU,Cardiology,6,Home,Alive,0,0,0,0,0,0,,Completed,,9.78,beta
+SYNTH-HOSP-1117,70,Female,24.0,138,93,37.7,34,II,120.2,,,13.7,4.4,,3.57,0,1,0,0,0,0,2018-10-06,Emergency,General Medicine,General Medicine,6,Home,Alive,0,0,0,0,0,0,,Completed,34,6.46,alpha
+SYNTH-HOSP-1118,77,Male,20.2,135,68,36.8,64,IV,144.3,,,15.2,9.07,,4.37,0,1,0,0,1,0,2018-11-07,Non-emergency,ICU,General Medicine,11,Home,Alive,0,0,0,0,0,0,,Completed,64,8.34,beta
+SYNTH-HOSP-1118,77,Male,20.2,135,68,36.8,64,IV,144.3,,,15.2,9.07,,4.37,0,1,0,0,1,0,2018-11-07,Non-emergency,ICU,General Medicine,11,Home,Alive,0,0,0,0,0,0,,Completed,64,8.34,beta

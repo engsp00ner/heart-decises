@@ -1,0 +1,28 @@
+# Phase 05 Synthetic Validation Configuration (Software Verification Only)
+project_title: "Heart Failure Readmission Prediction"
+phase: "Step 05 — Development-Only Exploratory and Statistical Analysis (Synthetic Verification)"
+
+data_dir: "tests/fixtures/phase_03_synthetic"
+output_dir: "results/work_package_01/synthetic"
+wp01_dir: "results/work_package_01/synthetic"
+
+governance:
+  data_mode: "synthetic"
+  quiet_console: false
+  allow_raw_value_logging: false
+  require_input_immutability_check: true
+  fail_closed_isolation: false
+  reject_cloud_sync_paths: false
+  allow_workspace_override: true
+
+patient_id_column: "inpatient.number"
+target_column: "re.admission.within.28.days"
+positive_tokens: ["1", "1.0"]
+negative_tokens: ["0", "0.0"]
+correlation_threshold: 0.70
+cramers_v_threshold: 0.50
+
+figures:
+  dpi: 300
+  formats: ["png", "svg"]
+  generate_figures: true

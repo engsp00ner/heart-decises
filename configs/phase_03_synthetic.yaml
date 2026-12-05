@@ -1,0 +1,69 @@
+# Phase 03 Synthetic Validation Configuration (Software Verification Only)
+# Outputs written exclusively to results/phase_03/synthetic/.
+
+project_title: "Heart Failure Readmission Prediction"
+phase: "Step 03 — Cohort Definition and Clinical Feature Screening (Synthetic Software Verification)"
+
+data_dir: "tests/fixtures/phase_03_synthetic"
+output_dir: "results/phase_03/synthetic"
+recursive_discovery: true
+
+supported_extensions:
+  - ".csv"
+  - ".tsv"
+  - ".txt"
+  - ".xlsx"
+  - ".xls"
+  - ".md"
+  - ".json"
+  - ".pdf"
+  - ".zip"
+
+governance:
+  data_mode: "synthetic"
+  quiet_console: false
+  allow_raw_value_logging: false
+  require_input_immutability_check: true
+  fail_closed_isolation: false
+  reject_cloud_sync_paths: false
+  allow_workspace_override: true
+
+endpoint:
+  target_column: "re.admission.within.28.days"
+  patient_id_column: "inpatient.number"
+  in_hospital_outcome_column: "outcome.during.hospitalization"
+  destination_discharge_column: "DestinationDischarge"
+  los_column: "dischargeDay"
+  readmission_time_column: "re.admission.time..days.from.admission."
+  death_time_column: "time.of.death..days.from.admission."
+  positive_tokens: ["1", "1.0"]
+  negative_tokens: ["0", "0.0"]
+  proposed_prediction_time: "Admission-Day Baseline Assessment Prediction (Retrospective Baseline Prognostic Modeling)"
+  assessment_window: "Calendar day of index hospital admission (baseline characteristics, admission-note history, day-one labs)"
+  extended_landmark_window: "Conditional inpatient sensitivity only (requires verified specimen/imaging timestamps)"
+
+cohort_rules:
+  deduplicate_exact_rows: true
+  exclude_conflicting_duplicate_ids: true
+  enforce_incompatible_population_flag: true
+  incompatible_population_column: "source.population.flag"
+  incompatible_population_tokens: ["incompatible", "excluded_population", "non_hf", "pediatric"]
+
+provisional_missing_tokens:
+  - "na"
+  - "n/a"
+  - "null"
+  - "none"
+  - "unknown"
+  - "unk"
+  - "?"
+  - "-"
+  - "--"
+  - "."
+  - "missing"
+  - "nan"
+
+figures:
+  dpi: 300
+  formats: ["png", "svg"]
+  generate_figures: true

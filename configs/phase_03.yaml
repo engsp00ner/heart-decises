@@ -1,0 +1,77 @@
+# Phase 03 Offline Configuration — Restricted Actual Dataset (Human-Controlled Execution Only)
+#
+# IMPORTANT GOVERNANCE NOTICE:
+# 1. Store Zigong Heart Failure Dataset v1.3 OUTSIDE any AI-indexed workspace and OUTSIDE cloud-sync folders.
+# 2. Store actual-data Phase 03 outputs OUTSIDE any AI-indexed workspace and OUTSIDE cloud-sync folders.
+# 3. Run this configuration ONLY offline on your secure local machine:
+#      .\.venv\Scripts\python.exe scripts\run_phase_03.py --config configs\phase_03.yaml --data-dir "<PROTECTED_DATA_DIR>" --output-dir "<PROTECTED_OUTPUT_DIR>"
+# 4. Fail-closed isolation is enforced: restricted execution aborts immediately if input or output paths
+#    are inside the project/workspace, unconfigured placeholders, cloud-synced, or overlapping.
+
+project_title: "Heart Failure Readmission Prediction"
+phase: "Step 03 — Cohort Definition and Clinical Feature Screening"
+
+# Replace via --data-dir and --output-dir (or set absolute external paths below)
+data_dir: "PATH_TO_EXTERNAL_PROTECTED_ZIGONG_V1_3_DIR"
+output_dir: "PATH_TO_EXTERNAL_PROTECTED_PHASE_03_OUTPUT_DIR"
+recursive_discovery: true
+
+supported_extensions:
+  - ".csv"
+  - ".tsv"
+  - ".txt"
+  - ".xlsx"
+  - ".xls"
+  - ".md"
+  - ".json"
+  - ".pdf"
+  - ".zip"
+
+governance:
+  data_mode: "restricted_local"
+  quiet_console: true
+  allow_raw_value_logging: false
+  require_input_immutability_check: true
+  fail_closed_isolation: true
+  reject_cloud_sync_paths: true
+  allow_workspace_override: false
+
+endpoint:
+  target_column: "re.admission.within.28.days"
+  patient_id_column: "inpatient.number"
+  in_hospital_outcome_column: "outcome.during.hospitalization"
+  destination_discharge_column: "DestinationDischarge"
+  los_column: "dischargeDay"
+  readmission_time_column: "re.admission.time..days.from.admission."
+  death_time_column: "time.of.death..days.from.admission."
+  positive_tokens: ["1", "1.0"]
+  negative_tokens: ["0", "0.0"]
+  proposed_prediction_time: "Admission-Day Baseline Assessment Prediction (Retrospective Baseline Prognostic Modeling)"
+  assessment_window: "Calendar day of index hospital admission (baseline characteristics, admission-note history, day-one labs)"
+  extended_landmark_window: "Conditional inpatient sensitivity only (requires verified specimen/imaging timestamps)"
+
+cohort_rules:
+  deduplicate_exact_rows: true
+  exclude_conflicting_duplicate_ids: true
+  enforce_incompatible_population_flag: true
+  incompatible_population_column: "source.population.flag"
+  incompatible_population_tokens: ["incompatible", "excluded_population", "non_hf", "pediatric"]
+
+provisional_missing_tokens:
+  - "na"
+  - "n/a"
+  - "null"
+  - "none"
+  - "unknown"
+  - "unk"
+  - "?"
+  - "-"
+  - "--"
+  - "."
+  - "missing"
+  - "nan"
+
+figures:
+  dpi: 300
+  formats: ["png", "svg"]
+  generate_figures: true

@@ -1,0 +1,10 @@
+# Risk Register — Step 03 (Post-Corrective Audit)
+
+| Risk ID | Risk Description | Severity | Likelihood | Corrective Mitigation Implemented | Residual Risk |
+| :--- | :--- | :---: | :---: | :--- | :--- |
+| **RK-01** | Restricted data or outputs placed inside AI workspace / cloud sync | Critical | Medium | Fail-closed `validate_execution_isolation`, `.gitignore`, `.aiignore`. | Host OS ACLs & sync disabled by human operator. |
+| **RK-02** | Overclaiming real-time hour-zero deployment from calendar admission-day / day-one variables | High | High | Prediction setting explicitly framed as retrospective baseline prognostic modeling; Day 0/1 event overlap audited locally. | Disclose in manuscript Methods & Limitations. |
+| **RK-03** | Inclusion of in-hospital acute conditions (`acute.renal.failure`), inpatient echo (`LVEF`), or treatments (`oxygen.inhalation`) in primary predictors | Critical | Medium | Variable-level `publication_evidence.py` holds all `IN_HOSPITAL_UNSPECIFIED` variables out of `FS-A` and `FS-B` into conditional `FS-C`. | Clinician sign-off required before unlocking any `FS-C` item. |
+| **RK-04** | Unapproved candidate feature sets or conditional columns entering Step 04 modeling | Critical | Low | `ready_for_actual_modeling: false` on all JSONs + `enforce_approved_modeling_feature_set` firewall gate. | Step 04 pipeline must call `enforce_approved_modeling_feature_set`. |
+| **RK-05** | Phase 02 vs Phase 03 in-hospital mortality discrepancy & conflating `Unknown` destination with transfers | High | High | `disposition_reconciliation.py` audits `outcome.during.hospitalization` $\times$ `DestinationDischarge`, separates `EX-08A`/`08B` and `EX-10A`/`10B`. | Local discordant counts require researcher review (`RD-03`). |
+| **RK-06** | Prematurely claiming Fine-Gray / Cause-Specific competing-risk survival feasibility | High | Medium | 7-criterion feasibility audit verifies origin, ordering, completeness, and censoring times before allowing survival claims. | Remains non-feasible without external censoring dates. |

@@ -1,0 +1,28 @@
+# Phase 05 Offline Configuration — Restricted Actual Dataset (Development-Only EDA)
+project_title: "Heart Failure Readmission Prediction"
+phase: "Step 05 — Development-Only Exploratory and Statistical Analysis"
+
+data_dir: "PATH_TO_EXTERNAL_PROTECTED_ZIGONG_V1_3_DIR"
+output_dir: "PATH_TO_EXTERNAL_PROTECTED_WP01_OUTPUT_DIR"
+wp01_dir: "PATH_TO_EXTERNAL_PROTECTED_WP01_OUTPUT_DIR"
+
+governance:
+  data_mode: "restricted_local"
+  quiet_console: true
+  allow_raw_value_logging: false
+  require_input_immutability_check: true
+  fail_closed_isolation: true
+  reject_cloud_sync_paths: true
+  allow_workspace_override: false
+
+patient_id_column: "inpatient.number"
+target_column: "re.admission.within.28.days"
+positive_tokens: ["1", "1.0"]
+negative_tokens: ["0", "0.0"]
+correlation_threshold: 0.70
+cramers_v_threshold: 0.50
+
+figures:
+  dpi: 300
+  formats: ["png", "svg"]
+  generate_figures: true

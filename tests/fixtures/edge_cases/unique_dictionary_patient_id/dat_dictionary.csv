@@ -1,0 +1,5 @@
+Variable,Definition
+inpatient.number,The patient unique ID
+dischargeDay,Length of hospital stay in days
+re.admission.within.28.days,Re-admission within 28 days
+re.admission.time..days.from.admission.,Days from admission to readmission

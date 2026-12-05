@@ -1,0 +1,6 @@
+patient_id,inpatient.number,re.admission.within.28.days
+P1,H1,0
+P1,H2,1
+P2,H3,0
+P3,H4,1
+P4,H5,0

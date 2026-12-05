@@ -1,0 +1,41 @@
+# Phase 04 Offline Configuration — Restricted Actual Dataset (Human-Controlled Execution Only)
+project_title: "Heart Failure Readmission Prediction"
+phase: "Step 04 — Patient-Level Splitting and Leakage-Safe Preprocessing"
+
+data_dir: "PATH_TO_EXTERNAL_PROTECTED_ZIGONG_V1_3_DIR"
+output_dir: "PATH_TO_EXTERNAL_PROTECTED_WP01_OUTPUT_DIR"
+wp01_dir: "PATH_TO_EXTERNAL_PROTECTED_WP01_OUTPUT_DIR"
+
+governance:
+  data_mode: "restricted_local"
+  quiet_console: true
+  allow_raw_value_logging: false
+  require_input_immutability_check: true
+  fail_closed_isolation: true
+  reject_cloud_sync_paths: true
+  allow_workspace_override: false
+
+patient_id_column: "inpatient.number"
+target_column: "re.admission.within.28.days"
+positive_tokens: ["1", "1.0"]
+negative_tokens: ["0", "0.0"]
+
+validation:
+  random_seed: 42
+  development_fraction: 0.80
+  holdout_fraction: 0.20
+  outer_cv_folds: 5
+  repeated_cv_repeats: 5
+  nested_inner_cv_folds: 3
+  calibration_strategy: "cross_fitted_development_oof"
+
+preprocessing:
+  numeric_imputation: "median"
+  add_missing_indicators: true
+  missing_indicator_min_rate: 0.05
+  missing_indicator_max_rate: 0.95
+  nominal_missing_strategy: "explicit_missing"
+  rare_category_min_count: 5
+  rare_category_min_freq: 0.01
+  logistic_scaling: "standard"
+  tree_missing_strategy: "native_nan"
