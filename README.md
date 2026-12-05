@@ -28,8 +28,6 @@ cd heart-decises
 uv venv --python 3.11 --seed .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m pip check
-.\.venv\Scripts\python.exe scripts\prepare_synthetic_test_artifacts.py
-.\.venv\Scripts\python.exe -m pytest -q
 ```
 
 With an existing clone on macOS or Linux, use:
@@ -38,22 +36,28 @@ With an existing clone on macOS or Linux, use:
 python3.11 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python -m pip check
-.venv/bin/python scripts/prepare_synthetic_test_artifacts.py
-.venv/bin/python -m pytest -q
 ```
 
-The pinned environment is verified on Windows x86-64. The preparation script runs Work Packages 01–04A on the bundled synthetic fixtures and writes the integration test inputs under `results/`. Allow time for the synthetic model runs. Restricted PhysioNet data, protected run artifacts, and manuscript results subject to release review are stored separately. Restricted Work Packages 02–04B use protected output roots under `F:/Protected_Research_Results` in the current source or configuration.
+The pinned environment is verified on Windows x86-64. Restricted PhysioNet data, protected run artifacts, and manuscript results subject to release review are stored separately. Restricted Work Packages 02–04B use protected output roots under `F:/Protected_Research_Results` in the current source or configuration.
 
 ---
 
 ## 2. Automated Testing & Synthetic Verification
 
+To run the full test suite from a fresh checkout, first prepare the integration test inputs for Work Packages 01–04A. This uses the bundled synthetic fixtures and writes under `results/`. The first run can take 30 minutes or more due to model fitting and bootstrap analysis.
+
+```powershell
+.\.venv\Scripts\python.exe scripts\prepare_synthetic_test_artifacts.py
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+On macOS or Linux, use `.venv/bin/python` for these commands.
+
+To regenerate the Phase 02 fixtures or run its synthetic pipeline separately:
+
 ```powershell
 # Generate deterministic synthetic Zigong-like and edge-case test fixtures
 .\.venv\Scripts\python.exe scripts\create_synthetic_fixtures.py
-
-# Run complete automated pytest suite
-.\.venv\Scripts\pytest.exe -v
 
 # Execute full Phase 02 pipeline on synthetic fixtures ONLY
 .\.venv\Scripts\python.exe scripts\run_phase_02.py --config configs\phase_02_synthetic.yaml
