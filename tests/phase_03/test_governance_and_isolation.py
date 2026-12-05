@@ -83,6 +83,9 @@ def test_restricted_mode_fails_closed_when_paths_inside_workspace(tmp_path: Path
 def test_restricted_mode_pipeline_passes_with_isolated_external_dirs(tmp_path: Path) -> None:
     """Restricted mode executes cleanly when data_dir and output_dir are external and isolated."""
     synth_src = _project_root() / "tests" / "fixtures" / "phase_03_synthetic"
+    config_path = tmp_path / "workspace" / "checkout" / "configs" / "phase_03.yaml"
+    config_path.parent.mkdir(parents=True)
+    shutil.copyfile(_project_root() / "configs" / config_path.name, config_path)
     ext_data = tmp_path / "isolated_clinical_input"
     ext_out = tmp_path / "isolated_phase03_output"
     shutil.copytree(synth_src, ext_data)
@@ -92,7 +95,7 @@ def test_restricted_mode_pipeline_passes_with_isolated_external_dirs(tmp_path: P
         phase="Step 03 Test",
         data_dir=ext_data,
         output_dir=ext_out,
-        config_path=_project_root() / "configs" / "phase_03.yaml",
+        config_path=config_path,
         config_sha256="test",
         governance=Phase03GovernanceConfig(
             data_mode="restricted_local",
